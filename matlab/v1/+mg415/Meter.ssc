@@ -1,0 +1,19 @@
+component Meter
+% Meter
+% High impedance three-phase probe. Numerical output in volts.
+nodes
+    a = foundation.electrical.electrical;
+    b = foundation.electrical.electrical;
+    c = foundation.electrical.electrical;
+end
+outputs
+    y = {[0;0;0],'1'};
+end
+annotations
+    [a,b,c] : Side = left;
+    y : Side = right;
+end
+equations
+    y == [a.v;b.v;c.v]/{1,'V'};
+end
+end
