@@ -1,0 +1,39 @@
+component Transformer
+% Transformer
+nodes
+    h = foundation.electrical.electrical;
+    j = foundation.electrical.electrical;
+    k = foundation.electrical.electrical;
+    a = foundation.electrical.electrical;
+    b = foundation.electrical.electrical;
+    c = foundation.electrical.electrical;
+end
+annotations
+    [h,j,k] : Side = left;
+    [a,b,c] : Side = right;
+end
+variables
+    ia = {0,'A'};
+    ib = {0,'A'};
+    ic = {0,'A'};
+    ih = {0,'A'};
+    ij = {0,'A'};
+    ik = {0,'A'};
+end
+branches
+    ih : h.i -> *;
+    ij : j.i -> *;
+    ik : k.i -> *;
+    ia : * -> a.i;
+    ib : * -> b.i;
+    ic : * -> c.i;
+end
+equations
+    ih == (433/11000)*ia;
+    (433/11000)*h.v - a.v == {0.005252802580132,'Ohm'}*(ia+5*(ic-ib)/sqrt(3));
+    ij == (433/11000)*ib;
+    (433/11000)*j.v - b.v == {0.005252802580132,'Ohm'}*(ib+5*(ia-ic)/sqrt(3));
+    ik == (433/11000)*ic;
+    (433/11000)*k.v - c.v == {0.005252802580132,'Ohm'}*(ic+5*(ib-ia)/sqrt(3));
+end
+end

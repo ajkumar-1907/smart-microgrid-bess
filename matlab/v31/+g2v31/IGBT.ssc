@@ -1,0 +1,28 @@
+component IGBT
+% IGBT
+nodes
+    p = foundation.electrical.electrical;
+    n = foundation.electrical.electrical;
+end
+inputs
+    g = {0,'1'};
+end
+annotations
+    p : Side = left;
+    n : Side = right;
+    g : Side = left;
+end
+variables
+    i = {0,'A'};
+end
+branches
+    i : p.i -> n.i;
+end
+equations
+    if g > 0.5
+        i == {1e-6,'S'}*(p.v-n.v)+{200,'S'}*max(p.v-n.v-{1,'V'},{0,'V'});
+    else
+        i == {1e-6,'S'}*(p.v-n.v);
+    end
+end
+end
