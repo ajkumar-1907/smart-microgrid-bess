@@ -1,0 +1,35 @@
+# ASSUMED tariff and cost inputs. REPLACE with the current DERC/DISCOM tariff schedule and vendor quotes.
+# Time-of-day structure follows the DERC ToD pattern (peak surcharge / off-peak rebate on energy charges);
+# the exact hours and percentages change between orders, so verify before quoting results.
+tariff:
+  energy_base_rs_per_kwh: 9.0      # ASSUMED, HT non-domestic, incl. average PPAC/surcharges
+  demand_rs_per_kva_month: 250     # ASSUMED fixed charge on billing demand
+  billing_demand_floor_fraction: 0.8  # billed on max(actual MD, 80% of contract demand)
+  contract_demand_kva: 200
+  tod:
+    summer_months: [4,5,6,7,8,9]            # Apr-Sep
+    summer_peak_hours:    [14,15,16,22,23,0]
+    summer_offpeak_hours: [4,5,6,7,8,9]
+    winter_peak_hours:    [17,18,19,20,21,22]
+    winter_offpeak_hours: [23,0,1,2,3,4,5]
+    peak_surcharge: 0.20
+    offpeak_rebate: 0.20
+  export_rs_per_kwh: 0.0           # no export credit in base case
+  diesel_rs_per_litre: 92
+  dg_litres_per_kwh: 0.30
+
+costs:
+  pv_rs_per_wp: 40                 # ASSUMED, rooftop C&I turnkey
+  bess_rs_per_kwh: 17000           # ASSUMED, LiFePO4 pack + BMS + enclosure
+  pcs_rs_per_kw: 6500              # ASSUMED, bidirectional PCS
+  ems_and_integration_rs: 600000   # ASSUMED, controller, meters, SCADA, commissioning
+  civil_and_electrical_rs: 700000  # ASSUMED, switchgear, cabling, plinth, fire safety
+  pv_om_rs_per_kwp_year: 800
+  bess_om_fraction_year: 0.015
+  pcs_replacement_year: 10
+  pcs_replacement_fraction: 0.6    # of original PCS cost
+  battery_replacement_year: 12
+  battery_replacement_fraction: 0.55  # of original pack cost (price decline)
+  discount_rate: 0.10
+  escalation_energy: 0.03
+  horizon_years: 20

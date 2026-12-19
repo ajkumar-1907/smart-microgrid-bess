@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/
+slprj/
+*.slxc
+*.asv
+*.slx.autosave
+matlab/v31/outputs/
+matlab/v3/outputs/
+.venv/

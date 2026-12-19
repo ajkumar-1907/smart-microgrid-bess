@@ -1,0 +1,70 @@
+# Smart Microgrid + BESS: system parameters (all preliminary design assumptions)
+# Baseline values come from Part 1 (building-electrical-design-g2) and Part 2 (ev-charging-design).
+site:
+  location: Delhi, India
+  latitude: 28.61
+  longitude: 77.21
+  timezone_offset_h: 5.5
+  year: 2026            # non-leap year -> 35,040 fifteen-minute intervals
+  dt_h: 0.25
+
+network:
+  lt_voltage_v: 415            # Part 1 nominal LT (L-L). 433 V is the no-load tap.
+  transformer_kva: 315
+  transformer_max_loading: 0.8 # Part 1 / Part 2 design loading limit
+  future_margin: 0.2           # Part 1 / Part 2 expansion margin
+  # design limit on grid apparent power = 315 * 0.8 / 1.2 = 210 kVA (Part 2 DLM basis)
+  hard_limit_kva: 315          # absolute transformer rating, never exceeded
+  export_limit_kw: 0           # zero export (no net-metering assumed in base case)
+
+building:
+  # Part 1 Load_Schedule, F09 (EV) excluded, after 0.9 diversity
+  md_kw: 149.508               # = 166.12 kW x 0.9
+  md_kvar: 80.127              # = 89.03 kVAr x 0.9
+  hvac_share_of_md: 0.46       # F04 VRF/ventilation share of non-EV feeder MD (83.7 / 180.9 - EV)
+  weekend_factor_sat: 0.45
+  weekend_factor_sun: 0.22
+  noise_sigma: 0.03
+  critical_load_kw: 40         # preliminary (blueprint)
+  dg_kva: 320
+  ups_kva: 30
+  apfc_kvar: 75
+
+ev:
+  ac_chargers: 4
+  ac_kw_input: 7.551
+  dc_chargers: 2
+  dc_kw_input: 31.915
+  connected_kw: 94.03
+  design_cap_kw: 40            # Part 2 DLM cap at office peak
+  sessions_per_day: 12
+  mean_session_kwh: 20
+  ac_share_of_sessions: 0.5
+  working_days_only: true
+
+pv:
+  module_wp: 550
+  module_area_m2: 2.6
+  n_modules: 136
+  inverter_kw: 60
+  roof_gross_m2: 600
+  tilt_deg: 15
+  azimuth_deg: 0               # south-facing
+  temp_coeff_per_c: -0.0035
+  noct_c: 45
+  system_losses: 0.17          # soiling (dusty Delhi), wiring, mismatch, LID, availability (not temperature)
+  inverter_eff: 0.98
+  degradation_per_year: 0.005
+
+bess:
+  capacity_kwh: 200
+  pcs_kw: 100
+  soc_min: 0.20
+  soc_max: 0.90
+  soc_init: 0.50
+  eta_charge: 0.96             # one-way (PCS + cell); round trip ~92%
+  eta_discharge: 0.96
+  aux_kw: 1.0                  # HVAC/BMS auxiliary draw while system is energised
+  cycle_life_80pct: 6000       # LiFePO4 to 80% SOH at 80% DoD (typical datasheet)
+  calendar_life_years: 15
+  reserve_soc: 0.50            # EMS never discharges below this SOC while grid is healthy (backup reserve)

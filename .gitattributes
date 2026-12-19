@@ -1,0 +1,7 @@
+*.slx binary
+*.mat binary
+*.fig binary
+*.xlsx binary
+*.csv -text
+*.m text eol=lf
+*.ssc text eol=lf
