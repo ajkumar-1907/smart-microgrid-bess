@@ -1,0 +1,3 @@
+# Historical diagnostics
+
+These files document the failed transfer investigation. Use the V3.1 runner for current simulations. The first V3 inspection script expected a saved unmodified diagram. retry_v3_case4 allowed unsaved settings but the ode23tb run needed input derivatives. implicit_v3_case4 then exposed diode chatter. failed_diode is a deliberately retained unsuccessful experiment that failed during initialization. case4_adaptive used the original diodes and produced the recorded V3 transfer. Some scripts assume the original Windows Downloads layout. Do not use these for production studies.

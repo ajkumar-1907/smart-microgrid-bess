@@ -1,0 +1,33 @@
+component PCC
+% PCC
+nodes
+    h = foundation.electrical.electrical;
+    j = foundation.electrical.electrical;
+    k = foundation.electrical.electrical;
+    a = foundation.electrical.electrical;
+    b = foundation.electrical.electrical;
+    c = foundation.electrical.electrical;
+end
+inputs
+    u = {0,'1'};
+end
+annotations
+    [h,j,k,u] : Side = left;
+    [a,b,c] : Side = right;
+end
+variables
+    ia = {0,'A'};
+    ib = {0,'A'};
+    ic = {0,'A'};
+end
+branches
+    ia : h.i -> a.i;
+    ib : j.i -> b.i;
+    ic : k.i -> c.i;
+end
+equations
+    ia == u*{10000,'S'}*(h.v-a.v);
+    ib == u*{10000,'S'}*(j.v-b.v);
+    ic == u*{10000,'S'}*(k.v-c.v);
+end
+end

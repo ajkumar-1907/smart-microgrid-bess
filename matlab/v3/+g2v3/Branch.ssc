@@ -1,0 +1,38 @@
+component Branch
+% Branch
+% Balanced positive sequence Thevenin branch in instantaneous abc coordinates.
+% u = [G_S; B_S; Ea_V; Eb_V; Ec_V]. An open breaker sets G and B to zero.
+nodes
+    a = foundation.electrical.electrical;
+    b = foundation.electrical.electrical;
+    c = foundation.electrical.electrical;
+end
+inputs
+    u = {[0;0;0;0;0],'1'};
+end
+annotations
+    [a,b,c] : Side = right;
+    u : Side = left;
+end
+variables
+    ia = {0,'A'};
+    ib = {0,'A'};
+    ic = {0,'A'};
+end
+branches
+    ia : a.i -> *;
+    ib : b.i -> *;
+    ic : c.i -> *;
+end
+intermediates
+    da = a.v - u(3)*{1,'V'};
+    db = b.v - u(4)*{1,'V'};
+    dc = c.v - u(5)*{1,'V'};
+    ys = {1,'S'};
+end
+equations
+    ia == ys*(u(1)*da + u(2)*(dc-db)/sqrt(3));
+    ib == ys*(u(1)*db + u(2)*(da-dc)/sqrt(3));
+    ic == ys*(u(1)*dc + u(2)*(db-da)/sqrt(3));
+end
+end

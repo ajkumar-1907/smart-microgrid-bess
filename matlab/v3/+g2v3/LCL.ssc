@@ -1,0 +1,57 @@
+component LCL
+% LCL
+nodes
+    a = foundation.electrical.electrical;
+    b = foundation.electrical.electrical;
+    c = foundation.electrical.electrical;
+    x = foundation.electrical.electrical;
+    y = foundation.electrical.electrical;
+    z = foundation.electrical.electrical;
+end
+outputs
+    sense = {[0;0;0;0;0;0],'1'};
+end
+annotations
+    [a,b,c] : Side = left;
+    [x,y,z] : Side = right;
+    sense : Side = right;
+end
+variables
+    ia = {0,'A'};
+    ja = {0,'A'};
+    va = {value={345,'V'},priority=priority.high};
+    ib = {0,'A'};
+    jb = {0,'A'};
+    vb = {value={-172.5,'V'},priority=priority.high};
+    ic = {0,'A'};
+    jc = {0,'A'};
+    vc = {value={-172.5,'V'},priority=priority.high};
+    vn = {0,'V'};
+end
+branches
+    ia : a.i -> *;
+    ja : * -> x.i;
+    ib : b.i -> *;
+    jb : * -> y.i;
+    ic : c.i -> *;
+    jc : * -> z.i;
+end
+intermediates
+    ma = vn+va+{2,'Ohm'}*(ia-ja);
+    mb = vn+vb+{2,'Ohm'}*(ib-jb);
+    mc = vn+vc+{2,'Ohm'}*(ic-jc);
+end
+equations
+    ia+ib+ic-ja-jb-jc == vn*{1e-6,'S'};
+    a.v-ma == {0.0007,'H'}*ia.der+{0.02,'Ohm'}*ia;
+    ma-x.v == {0.0003,'H'}*ja.der+{0.01,'Ohm'}*ja;
+    {20e-6,'F'}*va.der == ia-ja;
+    b.v-mb == {0.0007,'H'}*ib.der+{0.02,'Ohm'}*ib;
+    mb-y.v == {0.0003,'H'}*jb.der+{0.01,'Ohm'}*jb;
+    {20e-6,'F'}*vb.der == ib-jb;
+    c.v-mc == {0.0007,'H'}*ic.der+{0.02,'Ohm'}*ic;
+    mc-z.v == {0.0003,'H'}*jc.der+{0.01,'Ohm'}*jc;
+    {20e-6,'F'}*vc.der == ic-jc;
+    sense == [ia;ib;ic;ja;jb;jc]/{1,'A'};
+end
+end

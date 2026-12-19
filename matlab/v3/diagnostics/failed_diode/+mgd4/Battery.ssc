@@ -1,0 +1,29 @@
+component Battery
+% Battery
+nodes
+    p = foundation.electrical.electrical;
+    n = foundation.electrical.electrical;
+end
+outputs
+    y = {[0;0;0],'1'};
+end
+annotations
+    [p,n] : Side = right;
+    y : Side = left;
+end
+variables
+    ib = {0,'A'};
+    soc = {value={0.5,'1'},priority=priority.high};
+end
+branches
+    ib : n.i -> p.i;
+end
+intermediates
+    e = {700,'V'}+soc*{120,'V'};
+end
+equations
+    p.v-n.v == e-ib*{0.08,'Ohm'};
+    soc.der == -ib*e/{720e6,'J'};
+    y == [(p.v-n.v)/{1,'V'};ib/{1,'A'};soc];
+end
+end

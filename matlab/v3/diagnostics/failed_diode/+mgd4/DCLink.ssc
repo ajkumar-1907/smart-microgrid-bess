@@ -1,0 +1,24 @@
+component DCLink
+% DCLink
+nodes
+    p = foundation.electrical.electrical;
+    n = foundation.electrical.electrical;
+end
+annotations
+    [p,n] : Side = left;
+end
+variables
+    v = {value={760,'V'},priority=priority.high};
+    i = {0,'A'};
+    leak = {0,'A'};
+end
+branches
+    i : p.i -> n.i;
+    leak : n.i -> *;
+end
+equations
+    leak == n.v*{1e-6,'S'};
+    v == p.v-n.v;
+    i == {0.005,'F'}*v.der;
+end
+end

@@ -1,0 +1,25 @@
+component Diode
+% Diode
+nodes
+    k = foundation.electrical.electrical;
+    a = foundation.electrical.electrical;
+end
+annotations
+    k : Side = left;
+    a : Side = right;
+end
+variables
+    i = {0,'A'};
+end
+branches
+    i : a.i -> k.i;
+end
+intermediates
+    x = (a.v-k.v)/{1,'V'}-0.9;
+    width2 = 1e-8;
+end
+equations
+    % Smooth positive part, offset so that i(0 V) is zero.
+    i == {100,'A'}*((x+sqrt(x*x+width2))-(sqrt(0.81+width2)-0.9));
+end
+end
