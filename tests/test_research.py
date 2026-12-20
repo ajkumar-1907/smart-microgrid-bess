@@ -11,7 +11,7 @@ def test_forecast_snapshot():
     assert len(df)==62 and df.peak30_kVA.max()<=210
     assert abs(df.peak30_kVA.iloc[0]-175)<.01
 def test_bridge_snapshot():
-    root=HERE.parent/'matlab/switching'
+    root=HERE.parent/'matlab/archive/switching'
     m=pd.read_csv(root/'metrics.csv')
     assert abs(m.mean_kW-m.ref_kW).max()<.4
     assert abs(m.mean_kW.values[:3]-m.mean_kW.values[3:]).max()<.1

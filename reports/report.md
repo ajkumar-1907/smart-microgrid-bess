@@ -5,6 +5,9 @@ author: "Anuj Kumar, Electrical Engineering, Delhi Technological University"
 date: "December 2026"
 ---
 
+> **Historical snapshot** · This document reflects an earlier study. Use [STATUS.md](../STATUS.md) for current results and evidence limits.
+
+
 # Abstract
 
 This report presents the design and a full-year, 15-minute simulation (35,040 intervals) of a microgrid for a G+2 commercial office in Delhi: 74.8 kWp rooftop PV, a 200 kWh LiFePO4 battery with a 100 kW bidirectional PCS, and 94 kW of EV charging under dynamic load management, behind an existing 315 kVA transformer with a 210 kVA design limit. A rule-based and a linear-programming energy management system are compared on identical inputs. With synthetic Delhi weather and assumed tariff and prices, the PV array lowers annual electricity cost by 18.5% (NPV +Rs 68.5 lakh, payback 3.0 years). The optimised battery dispatch cuts peak grid demand by 16.5% to 175 kVA, but at the assumed prices the battery does not pay back on bill savings (incremental NPV -Rs 66.0 lakh); its value is resilience (3.36 h of critical-load backup from full charge). Weather, tariff and costs are assumptions and the electrical-transient model is not built; these limits are stated throughout.
@@ -70,7 +73,7 @@ All four use the identical load, EV, PV and price series.
 The simulation is 13% above the hand estimate; the gap comes from the hand estimate's assumed 4.5 peak sun hours and PR of 0.80 versus the simulated irradiance and loss chain. Treat both as preliminary until real Delhi weather is loaded. `figures/monthly_pv_and_peaks.png` shows the monthly profile (monsoon dip in July–August).
 
 
-![Monthly PV generation and monthly peak apparent power](results/figures/monthly_pv_and_peaks.png)
+![Monthly PV generation and monthly peak apparent power](../results/figures/monthly_pv_and_peaks.png)
 
 
 # BESS and PCS design
@@ -98,7 +101,7 @@ SOC update with separate charge and discharge efficiencies, PCS power limit, SOC
 * Zero SOC violations in 35,040 intervals.
 
 
-![Backup ride-through from simulated SOC](results/figures/backup_ridethrough.png)
+![Backup ride-through from simulated SOC](../results/figures/backup_ridethrough.png)
 
 
 # EMS algorithms
@@ -131,11 +134,11 @@ subject to the power balance, SOC dynamics, PCS limit, SOC window including the 
 The optimiser's peak shaving comes from charging overnight and holding enough energy for the monthly peak, something the simple rules cannot do without a forecast. Caveat: V2 assumes perfect forecasts, so its numbers are an upper bound. A forecast-error study (persistence or day-ahead forecasts with noise) is the natural next step.
 
 
-![Peak-demand day](results/figures/daily_profile_peak_day.png)
+![Peak-demand day](../results/figures/daily_profile_peak_day.png)
 
-![Active winter day](results/figures/daily_profile_active_winter_day.png)
+![Active winter day](../results/figures/daily_profile_active_winter_day.png)
 
-![EV charging with DLM](results/figures/ev_dlm_day.png)
+![EV charging with DLM](../results/figures/ev_dlm_day.png)
 
 
 # Protection and interlocking
@@ -150,7 +153,7 @@ See `MG-PROT-001`, `MG-EL-SLD-001/002/003` and the `Protection` and `Cable_Sched
 * **Standards** listed in the blueprint (IEEE 2030.7/2030.8, 1547, IEC 62116, 62109, 62619, 62933, 62477-1, 60364, IS 732, IS 3043, CEA Regulations 2023) are references only. Compliance is not claimed.
 
 
-![Transformer loading duration](results/figures/transformer_loading_duration.png)
+![Transformer loading duration](../results/figures/transformer_loading_duration.png)
 
 
 # Techno-economic analysis
@@ -180,13 +183,13 @@ All tariff and cost inputs are **assumptions** (`config/tariff_parameters.yaml`)
 * A defensible recommendation from this study: build the PV array, size the BESS for the backup requirement only (the 100–150 kWh range limits NPV loss), or defer it until pack prices or demand charges change.
 
 
-![Scenario comparison](results/figures/scenario_comparison.png)
+![Scenario comparison](../results/figures/scenario_comparison.png)
 
-![Battery size sensitivity](results/figures/battery_sizing_sensitivity.png)
+![Battery size sensitivity](../results/figures/battery_sizing_sensitivity.png)
 
-![Cumulative cash flow](results/figures/cumulative_cash_flow.png)
+![Cumulative cash flow](../results/figures/cumulative_cash_flow.png)
 
-![Annual energy flows](results/figures/annual_energy_flows.png)
+![Annual energy flows](../results/figures/annual_energy_flows.png)
 
 
 # Validation report
@@ -248,9 +251,9 @@ Annual run (S3): 0 SOC violations, 0 intervals above the 210 kVA design limit, 0
 
 Eight drawings are in the `drawings/` folder (DXF, PDF, PNG): MG-EL-SLD-001 complete SLD, MG-EL-SLD-002 PV distribution, MG-EL-SLD-003 BESS and PCS, MG-PV-LAYOUT-001 rooftop arrangement, MG-BESS-LAYOUT-001 battery layout, MG-CTRL-001 control architecture, MG-COMM-001 communication network, MG-PROT-001 protection and interlocking.
 
-![MG-EL-SLD-001](drawings/MG-EL-SLD-001.png)
+![MG-EL-SLD-001](../drawings/MG-EL-SLD-001.png)
 
-![MG-PV-LAYOUT-001](drawings/MG-PV-LAYOUT-001.png)
+![MG-PV-LAYOUT-001](../drawings/MG-PV-LAYOUT-001.png)
 
 
 # Conclusion

@@ -1,0 +1,20 @@
+component Diode
+% Diode
+nodes
+    k = foundation.electrical.electrical;
+    a = foundation.electrical.electrical;
+end
+annotations
+    k : Side = left;
+    a : Side = right;
+end
+variables
+    i = {0,'A'};
+end
+branches
+    i : a.i -> k.i;
+end
+equations
+    i == {200,'S'}*max(a.v-k.v-{0.9,'V'},{0,'V'});
+end
+end

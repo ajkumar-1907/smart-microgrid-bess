@@ -1,3 +1,5 @@
+> **Historical snapshot** · This document reflects an earlier study. Use [STATUS.md](../STATUS.md) for current results and evidence limits.
+
 # 04 EMS algorithms
 
 Safety and equipment limits override economics in both versions.

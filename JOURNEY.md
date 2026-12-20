@@ -31,19 +31,19 @@ I then [stressed a separate daily scheduling rule](study/trials.csv). With perfe
 
 ## 03 · From quarter-hours to microseconds
 
-Quarter-hour energy balance cannot show what a breaker does in a millisecond. I added [reduced-order dynamic scenarios](docs/09-dynamic-model.md), then nine [V1 MATLAB cases](matlab/v1/run_microgrid.m). An early dispatch row had ten values for fourteen allocated columns. The next obstacle was the workspace source configuration at the last sample. Fixing the signal layout and sample holding got the replay running. The voltage comparison established consistency with the replay inputs. I still needed an independent feedback loop.
+Quarter-hour energy balance cannot show what a breaker does in a millisecond. I added [reduced-order dynamic scenarios](docs/09-dynamic-model.md), then nine [V1 MATLAB cases](matlab/archive/v1/run_microgrid.m). An early dispatch row had ten values for fourteen allocated columns. The next obstacle was the workspace source configuration at the last sample. Fixing the signal layout and sample holding got the replay running. The voltage comparison established consistency with the replay inputs. I still needed an independent feedback loop.
 
-In [V2](V2_REVIEW.md), measured bus voltage fed a supervisor every 100 µs. The utility returned at 10 s. The breaker closed at 11.3612 s after a continuous 250 ms synchronism check. A separate 0.6 Hz mismatch kept it open. A review also caught an early phase-reference error in Case 2. Recomputing primary demand changed the peak from 204.015 to 206.000 kVA. I kept the [original logs](matlab/v2/outputs) and [audit](matlab/v2/audit_summary.csv).
+In [V2](V2_REVIEW.md), measured bus voltage fed a supervisor every 100 µs. The utility returned at 10 s. The breaker closed at 11.3612 s after a continuous 250 ms synchronism check. A separate 0.6 Hz mismatch kept it open. A review also caught an early phase-reference error in Case 2. Recomputing primary demand changed the peak from 204.015 to 206.000 kVA. I kept the [original logs in a separate V2_Logs.zip archive](matlab/README.md) and [audit](matlab/archive/v2/audit_summary.csv).
 
 ## 04 · Why I built a separate converter first
 
-I tested the [six-gate bridge](matlab/switching) against a stiff bus before putting it into the microgrid. At 61 kW demand, dead-time compensation raised the simulated mean from 58.35 to 60.76 kW. Python, MATLAB and the Simulink function block agreed to displayed precision. They implemented the same equations. That motivated a second electrical representation.
+I tested the [six-gate bridge](matlab/archive/switching) against a stiff bus before putting it into the microgrid. At 61 kW demand, dead-time compensation raised the simulated mean from 58.35 to 60.76 kW. Python, MATLAB and the Simulink function block agreed to displayed precision. They implemented the same equations. That motivated a second electrical representation.
 
-In [V3](matlab/v3), six explicit IGBT components, six diodes, a 5 mF DC link and a damped LCL filter replaced the averaged converter. I sampled at 1 µs for 10 kHz PWM with 2 µs dead time. The first compile failed because a 12×1 feedback vector met a 1×12 delay initial condition. Changing the initial state to a column fixed the interface.
+In [V3](matlab/archive/v3), six explicit IGBT components, six diodes, a 5 mF DC link and a damped LCL filter replaced the averaged converter. I sampled at 1 µs for 10 kHz PWM with 2 µs dead time. The first compile failed because a 12×1 feedback vector met a 1×12 delay initial condition. Changing the initial state to a column fixed the interface.
 
 ## 05 · The run that produced an impossible current
 
-The most informative failure occurred at **180.002 ms**, two microseconds after the diesel command. All three phase currents jumped to roughly −5.1 × 10²² A. The computed SOC left its physical range. I rejected the run and kept the [diagnostic scripts](matlab/v3/diagnostics).
+The most informative failure occurred at **180.002 ms**, two microseconds after the diesel command. All three phase currents jumped to roughly −5.1 × 10²² A. The computed SOC left its physical range. I rejected the run and kept the [diagnostic scripts](matlab/archive/v3/diagnostics).
 
 | Attempt | Observation | Decision |
 |---|---|---|
@@ -84,7 +84,11 @@ I reran bidirectional operation, solar disturbance and standby transfer. At a 61
 
 I then changed the maximum integration step from 1 to 0.5 µs and relative tolerance from 10⁻⁴ to 2 × 10⁻⁵. The controller stayed at 1 µs. In the separate [refinement runs](docs/evidence/refinement.csv), final AB RMS changed by 0.002082 V for Case 32 and 0.00000984 V for Case 4. Both peak-current changes were below 0.01 A. The refined run measured 40.931 ms below 90% in Case 4, including the commanded outage.
 
-## 08 · What I would test next
+## 08 · Checking the original waveforms
+
+I exported the four comparison traces, the model, its library and the matching controller. A [Python check](matlab/current/v31/verify_evidence.py) reconstructed the three line voltages and the phase-voltage norm from 960,000 samples. [All twelve windows](docs/evidence/recomputed.csv) agree with the earlier display table within rounding. The abrupt removal peak in Case 22 was 613.32 V. The ramp in Case 32 changed that peak to 429.58 V. This verifies the reported comparison while leaving uncontrolled load rejection open.
+
+## 09 · What I would test next
 
 1. Compare the annual cost of continuous load sharing with a reserve-only policy. The annual LP does not simulate the V3.1 pre-dispatch strategy.
 2. Test abrupt rejection with measured motor and power-electronic load models. Some equipment cannot accept a 5 ms ramp.

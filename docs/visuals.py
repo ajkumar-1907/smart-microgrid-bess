@@ -19,6 +19,7 @@ for j,k in enumerate([12,2,22,32]):
  a.text(740,y,f'{(s.low_ms+s.high_ms).sum():.3f} ms',va='center',weight='bold',color=c)
 a.text(740,3.55,'Outside band',size=11,weight='bold')
 a.set_yticks([3,2,1,0],['12   Original V3','02   Revised control','22   + Load sharing','32   + 5 ms ramp']);a.set(xlim=(-70,705),ylim=(-.5,3.5),xlabel='Bus magnitude (V)');a.spines['left'].set_visible(False);a.tick_params(axis='y',length=0);a.grid(axis='x',alpha=.16)
+f.text(.05,.025,'Case 32 assumes prior battery discharge and a 5 ms flexible-load ramp. Abrupt rejection still exceeds the band.',color=R,weight='bold',size=11)
 f.savefig(p/'experiments.png',dpi=180)
 arch=frame('Power paths at the G+2 office','Functional single-line diagram    /    V3.1 simulation    /    50 Hz balanced network')
 a=arch.add_axes([0,0,1,.78]);a.set(xlim=(0,12),ylim=(0,6));a.axis('off')
@@ -58,4 +59,4 @@ with PdfPages('reports/Microgrid_Journey.pdf') as pdf:
  page(4,'The final managed-load experiment','case32.webp',[
  ('Result and boundary','With a sudden grid loss and controlled load transitions, the measured magnitude\nranged from 399.09 to 429.58 V. Abrupt load rejection remains an open problem.'),
  ('Sensitivity to solver settings','I reduced maximum step from 1 to 0.5 µs and tightened relative tolerance. Final AB\nRMS changed by 0.00208 V in Case 32 and under 0.00001 V in Case 4. Peak-current\nchanges stayed below 0.01 A. Controller sampling remained at 1 µs.'),
- ('Next experiment','Price the energy used for pre-sharing, test uncontrollable load steps and compare\nagainst measured equipment. No hardware or compliance claim is implied.\nData and run instructions are in JOURNEY.md and matlab/v31/README.md.')])
+ ('Next experiment','Price the energy used for pre-sharing, test uncontrollable load steps and compare\nagainst measured equipment. No hardware or compliance claim is implied.\nData and run instructions are in JOURNEY.md and matlab/current/v31/README.md.')])

@@ -4,7 +4,9 @@ Run from the repository root with Python 3.11+ and requirements.txt installed. R
 
     python study/replay.py
     python study/forecast.py
-    python matlab/switching/bridge.py
+    python study/value.py
+    python study/stress.py
+    python matlab/archive/switching/bridge.py
     python study/plots.py
     python -m pytest -q
 
@@ -18,4 +20,4 @@ S0 office + EV, S1 adds PV, S2 adds rule BESS, S3 instead uses monthly perfect-f
 ## Forecast sensitivity
 trials.csv contains 62 annual runs. This is a distinct daily peak controller, not a confidence interval for S3. At 06–20 local time bisection finds a feasible target at or above 175 kVA, up to 100 kW, 76.8 kWh AC. Apply scheduled discharge capped at actual positive net load. Restore from 20–24 within live 210 kVA headroom. SOC 50–90%, 96% each way. Independent Gaussian daily proportional errors on load (P and Q together) and PV, clipped at zero and PV capped at 60 kW. Seeds 0–19 paired across scales. Persistence uses seven-day lag load and one-day lag PV with perfect warm-up. MAE in kW, p95 across annual peaks. Weather and realised loads held fixed. The noisy scenarios are stress tests, not trained forecast performance.
 
-See ../matlab/switching/README.md for converter instructions. plots.py regenerates the graphics with commentary specific to this snapshot. Revise text if inputs change.
+See ../matlab/archive/switching/README.md for converter instructions. plots.py regenerates the graphics with commentary specific to this snapshot. Revise text if inputs change.

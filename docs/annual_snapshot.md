@@ -1,3 +1,5 @@
+> **Historical snapshot** · This document reflects an earlier study. Use [STATUS.md](../STATUS.md) for current results and evidence limits.
+
 # Smart Microgrid + BESS for a G+2 commercial building
 
 Design, simulation and techno-economic optimisation of a commercial-building microgrid: **74.8 kWp rooftop PV, 200 kWh LiFePO₄ BESS (100 kW PCS), 94 kW EV charging, existing 315 kVA transformer and 320 kVA DG**, run for a full year at 15-minute resolution.
@@ -6,7 +8,7 @@ Part 3 of a series. It builds directly on:
 * Part 1: [building-electrical-design-g2](https://github.com/ajkumar-1907/building-electrical-design-g2) (loads, cables, transformer, earthing)
 * Part 2: [ev-charging-design](https://github.com/ajkumar-1907/ev-charging-design) (chargers, dynamic load management)
 
-> **Status.** Design study. Weather is synthetic, tariff and prices are assumed, and the Simscape Electrical network model is not built. See [docs/08-limitations.md](docs/08-limitations.md). Not an installation-ready design.
+> **Status.** Design study. Weather is synthetic, tariff and prices are assumed, and this snapshot predates the Simscape models. See [docs/08-limitations.md](08-limitations.md). Not an installation-ready design.
 
 ## Headline results (S3 = PV + BESS, optimised EMS)
 | | Value |
@@ -19,9 +21,9 @@ Part 3 of a series. It builds directly on:
 | PV economics | NPV +Rs 68.5 lakh, payback 3.0 y |
 | **BESS economics** | **NPV −Rs 66.0 lakh: does not pay back on bill savings at the assumed tariff** |
 
-The battery's value here is resilience and demand reduction, not energy arbitrage (Rs 3.6/kWh spread vs Rs 4.05/kWh wear cost). A smaller battery does not fix this: NPV falls with capacity across 50-300 kWh. Details in [docs/06-economic-analysis.md](docs/06-economic-analysis.md).
+The battery's value here is resilience and demand reduction, not energy arbitrage (Rs 3.6/kWh spread vs Rs 4.05/kWh wear cost). A smaller battery does not fix this: NPV falls with capacity across 50-300 kWh. Details in [docs/06-economic-analysis.md](06-economic-analysis.md).
 
-![Scenarios](results/figures/scenario_comparison.png)
+![Scenarios](../results/figures/scenario_comparison.png)
 
 ## Run it
 ```bash
@@ -59,4 +61,4 @@ IEEE 2030.7/2030.8, IEEE 1547, IEC 61727/62116/62109/62619/62933/62477-1, IEC 60
 MIT
 
 ## Dynamic extension (reduced-order)
-Run `python run_dynamics.py` for islanding, load step, resynchronisation and battery fault traces. See [model assumptions and MATLAB status](docs/09-dynamic-model.md). This is not a Simscape network or electrical transient validation. The original annual results and report are unchanged.
+Run `python run_dynamics.py` for islanding, load step, resynchronisation and battery fault traces. See [model assumptions and MATLAB status](09-dynamic-model.md). This is not a Simscape network or electrical transient validation. The original annual results and report are unchanged.

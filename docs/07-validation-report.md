@@ -1,3 +1,5 @@
+> **Historical snapshot** · This document reflects an earlier study. Use [STATUS.md](../STATUS.md) for current results and evidence limits.
+
 # 07 Validation report
 
 `pytest` runs 28 tests in about 4 seconds (also in GitHub Actions). Annual results come from `python run_all.py` (about 4 minutes on one core).

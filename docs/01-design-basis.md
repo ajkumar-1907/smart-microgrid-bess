@@ -1,3 +1,5 @@
+> **Historical snapshot** · This document reflects an earlier study. Use [STATUS.md](../STATUS.md) for current results and evidence limits.
+
 # 01 Design basis
 
 Part 3 of the G+2 commercial building series. Parts 1 and 2 are `building-electrical-design-g2` and `ev-charging-design`.

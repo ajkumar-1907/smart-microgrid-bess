@@ -1,3 +1,5 @@
+> **Historical snapshot** · This document reflects an earlier study. Use [STATUS.md](../STATUS.md) for current results and evidence limits.
+
 # 08 Limitations and open items
 
 **Data**
@@ -13,8 +15,8 @@
 * Battery ageing is an additive cycle + calendar estimate, not a cell model.
 * No net-metering or export revenue is assumed (zero-export design).
 
-**Not built**
-* The Simscape Electrical network model (`microgrid_model.slx`). `matlab/` has parameter loading, an averaged energy check and a builder script for a simple averaged Simulink model; none of it was run in the authoring environment (no MATLAB).
+**Limitations of this early snapshot**
+* The [later V3.1 network](../matlab/current/v31/) supersedes this early MATLAB plan. `matlab/` has parameter loading, an averaged energy check and a builder script for a simple averaged Simulink model; none of it was run in the authoring environment (no MATLAB).
 * The 35–50 page report: `reports/Technical_Design_Report.pdf` is a shorter report assembled from these documents.
 * AutoCAD-checked drawings: DXF files are generated programmatically; open them in AutoCAD or LibreCAD and review before use.
 

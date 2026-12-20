@@ -1,3 +1,5 @@
+> **Historical snapshot** · This document reflects an earlier study. Use [STATUS.md](../STATUS.md) for current results and evidence limits.
+
 # 05 Protection and interlocking
 
 See `MG-PROT-001`, `MG-EL-SLD-001/002/003` and the `Protection` and `Cable_Schedule` sheets.

@@ -5,3 +5,4 @@
 *.csv -text
 *.m text eol=lf
 *.ssc text eol=lf
+matlab/evidence/v31/** -text

@@ -1,3 +1,5 @@
+> **Historical snapshot** · This document reflects an earlier study. Use [STATUS.md](../STATUS.md) for current results and evidence limits.
+
 # 02 Solar PV design
 
 * 136 × 550 Wp modules = **74.8 kWp**, 353.6 m² of module area (59% of the 600 m² gross roof), 60 kW inverter, DC/AC ratio **1.25**.

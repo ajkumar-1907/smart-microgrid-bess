@@ -1,0 +1,3 @@
+Export MATLAB release 2026b
+X columns: time_s Va Vb Vc VLL I1a I1b I1c PCC trip
+Companion files reflect disk at export. Historical model identity is unverified.

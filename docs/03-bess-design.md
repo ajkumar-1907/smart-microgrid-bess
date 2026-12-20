@@ -1,3 +1,5 @@
+> **Historical snapshot** · This document reflects an earlier study. Use [STATUS.md](../STATUS.md) for current results and evidence limits.
+
 # 03 BESS and PCS design
 
 ## Sizing (workbook `BESS_Sizing`, `PCS_Sizing`)

@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt, numpy as np,pandas as pd
 from matplotlib.backends.backend_pdf import PdfPages
 p=Path(__file__).resolve().parent
 d=pd.read_csv(p/'dispatch.csv.gz'); s=pd.read_csv(p/'forecast.csv')
-a=pd.read_csv(p.parent/'matlab/switching/waves.csv.gz')
+a=pd.read_csv(p.parent/'matlab/archive/switching/waves.csv.gz')
 navy='#132f49'; teal='#008477'; blue='#2464a8'; red='#c35221'
 plt.rcParams.update({'axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':'#adbdc8','text.color':navy,'axes.labelcolor':navy,'font.size':10})
 pdf=PdfPages(p/'Microgrid_Update.pdf')
@@ -35,5 +35,5 @@ ax.plot(t,a.P_kW,color=blue,lw=.5,label='AC power');ax.plot(t,a.ref_kW,color=red
 b=(t>=120)&(t<140)
 for col,color in zip(['Ia','Ib','Ic'],[teal,blue,red]):bx.plot(t[b],a[col][b],lw=1,color=color,label=col)
 bx.set_xlabel('Time (ms)');bx.set_ylabel('Current (A)');bx.legend(ncol=3)
-finish('03_switching','415 V stiff bus, 50 Hz, 10 kHz PWM, 2 µs blanking, 1 µs step. Last two cycles per command.\nHalving the step changes mean power by at most 0.07 kW. Harmonic estimates vary more, so\nthey should not be used for compliance. The ideal bridge omits semiconductor losses and thermal\nlimits. The standalone MATLAB and Simulink implementations still require local execution.')
+finish('03_switching','415 V stiff bus, 50 Hz, 10 kHz PWM, 2 µs blanking, 1 µs step. Last two cycles per command.\nHalving the step changes mean power by at most 0.07 kW. Harmonic estimates vary more, so\nthey should not be used for compliance. The ideal bridge omits semiconductor losses and thermal\nlimits. See STATUS.md for later MATLAB results and evidence limits.')
 pdf.close()

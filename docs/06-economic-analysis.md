@@ -1,3 +1,5 @@
+> **Historical snapshot** · This document reflects an earlier study. Use [STATUS.md](../STATUS.md) for current results and evidence limits.
+
 # 06 Techno-economic analysis
 
 All tariff and cost inputs are **assumptions** (`config/tariff_parameters.yaml`): Rs 9.0/kWh base energy with ±20% ToD, Rs 250/kVA-month demand charge (billed on max(MD, 80% of 200 kVA contract demand)), PV Rs 40/Wp, LiFePO₄ Rs 17,000/kWh, PCS Rs 6,500/kW, Rs 13 lakh for EMS, civil and electrical. 20-year horizon, 10% discount rate, 3% energy escalation. I could not retrieve the current DERC schedule, so verify the tariff before quoting any number.

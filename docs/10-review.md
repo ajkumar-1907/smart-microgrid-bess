@@ -1,3 +1,5 @@
+> **Historical snapshot** · This document reflects an earlier study. Use [STATUS.md](../STATUS.md) for current results and evidence limits.
+
 # Independent review of supplied snapshot
 Original regression suite: 28 passed. Workbook: 16 sheets, 690 formula cells; formulas not independently recalculated. Eight drawing sets (DXF/PDF/PNG) present, not CAD validated. Annual results CSV inspected, not regenerated. Report and configuration agree on 415 V, 210 kVA design limit and 200 kWh BESS.
 
