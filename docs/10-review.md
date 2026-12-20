@@ -1,6 +1,0 @@
-> **Historical snapshot** · This document reflects an earlier study. Use [STATUS.md](../STATUS.md) for current results and evidence limits.
-
-# Independent review of supplied snapshot
-Original regression suite: 28 passed. Workbook: 16 sheets, 690 formula cells; formulas not independently recalculated. Eight drawing sets (DXF/PDF/PNG) present, not CAD validated. Annual results CSV inspected, not regenerated. Report and configuration agree on 415 V, 210 kVA design limit and 200 kWh BESS.
-
-Open issues: LP apparent-power tangent cuts underestimate the exact norm (not a conservative limit); exact post-check passes for supplied results but new inputs may violate the limit. LP curtailment variable lacks upper bound at available PV. Demand billing floor is not explicitly in the LP objective. Wear cost is described on DC throughput but objective applies it to AC discharge. Existing outage model assumes immediate unlimited DG and always reports zero unserved energy; backup duration excludes 1 kW auxiliary (with auxiliary, 134.4/41 = 3.28 h; reserve 57.6/41 = 1.40 h). Existing MATLAB energy check and builder untested; builder omits auxiliary and efficiency in SOC. Synthetic weather, tariffs, EV sessions and perfect foresight remain limitations. No annual results were changed in this extension. Prioritise corrections before investment or compliance claims.
